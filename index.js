@@ -1,4 +1,5 @@
 import { cardHeaders, equalStoredValue, lazyCardImages } from './gallery-storage.mjs';
+import { drawAdditionalDecoration } from './theme-decorations.mjs';
 /**
  * 📜 Narrative Card - SillyTavern Extension
  * 사용자가 직접 드래그한 텍스트를 발췌해 카드 이미지로 만듭니다.
@@ -716,6 +717,9 @@ const THEMES = [
     { value: 'classic_literature', label: '📚 고전 문학',     bg: '#f5f0e7', text: '#302b25', sub: 'rgba(48,43,37,0.56)',  line: 'rgba(117,101,82,0.28)', meta: 'rgba(48,43,37,0.46)', accent: '#9a8873', deco: 'classic_literature' },
     { value: 'youth_diary',       label: '📘 청춘 다이어리', bg: '#f3f8fb', text: '#31546e', sub: 'rgba(49,84,110,0.56)', line: 'rgba(116,164,199,0.23)', meta: 'rgba(49,84,110,0.46)', accent: '#8fb1ca', deco: 'youth_diary' },
     { value: 'kitsch_romance',    label: '💗 키치 로맨스',   bg: '#fae8ee', text: '#8e4b62', sub: 'rgba(142,75,98,0.56)', line: 'rgba(142,75,98,0.20)',  meta: 'rgba(142,75,98,0.46)', accent: '#a9cbbf', accent2: '#d999ad', deco: 'kitsch_romance' },
+    { value: 'cinema_ticket', label: '🎟️ 시네마 티켓', bg: '#fff1dc', text: '#3d2923', sub: '#8b6554', line: '#b05b44', meta: '#805343', accent: '#a34230', deco: 'cinema_ticket' },
+    { value: 'velvet_curtain', label: '🎭 벨벳 커튼', bg: '#291923', text: '#f6e7d9', sub: '#c8a7a3', line: '#97704e', meta: '#c8a7a3', accent: '#c8a16b', accent2: '#74354e', deco: 'velvet_curtain' },
+    { value: 'blue_tile', label: '🧿 블루 타일', bg: '#f7f5ee', text: '#243d64', sub: '#637a97', line: '#b7c9d5', meta: '#637a97', accent: '#315e97', accent2: '#93bac7', deco: 'blue_tile' },
 ];
 
 
@@ -2256,6 +2260,7 @@ function seededRandom(seed) {
 
 function drawDecoration(ctx, W, H, theme) {
     if (!theme.deco || theme.deco === 'none') return;
+    if (drawAdditionalDecoration(ctx, W, H, theme)) return;
     const rand = seededRandom(42);
     ctx.save();
 
