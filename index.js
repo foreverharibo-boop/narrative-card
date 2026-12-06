@@ -1,3 +1,4 @@
+import { drawGlassCherryDecoration } from './glass-cherry-themes.mjs';
 import { drawMoonlightButterfly } from './moonlight-butterfly.mjs';
 import { drawStorybookDecoration } from './storybook-themes.mjs';
 import { cardHeaders, equalStoredValue, lazyCardImages } from './gallery-storage.mjs';
@@ -678,6 +679,8 @@ const THEMES = [
     { value: 'starry_night', label: '✨ 별이 있는 밤', bg: '#09182b', text: '#f3f0e7', meta: '#bacbd4', deco: 'starry_night', readingMargins: { top: 125, bottom: 95, x: 0.11 } },
     { value: 'cozy_doodle', label: '🐰 포근한 낙서', bg: '#fff5e4', text: '#62412e', meta: '#97775c', deco: 'cozy_doodle', readingMargins: { top: 155, bottom: 150, x: 0.11 } },
     { value: 'moonlight_butterfly', label: '🦋 달빛 나비', bg: '#f5faff', text: '#445971', meta: '#8196a6', deco: 'moonlight_butterfly', readingMargins: { top: 180, bottom: 155, x: 0.12 } },
+    { value: 'glass_water', label: '🫧 유리 속 물결', bg: '#fcfefd', text: '#365f5b', meta: '#7b9993', deco: 'glass_water', readingMargins: { top: 120, bottom: 120, x: 0.14 } },
+    { value: 'cherry_lace', label: '🍒 체리 레이스', bg: '#fff8ee', text: '#70454a', meta: '#9d7576', deco: 'cherry_lace', readingMargins: { top: 220, bottom: 105, x: 0.14 } },
 ];
 
 
@@ -2229,6 +2232,7 @@ function seededRandom(seed) {
 }
 
 function drawDecoration(ctx, W, H, theme) {
+    if (drawGlassCherryDecoration(ctx, W, H, theme)) return;
     if (!theme.deco || theme.deco === 'none') return;
     if (drawMoonlightButterfly(ctx, W, H, theme)) return;
     if (drawStorybookDecoration(ctx, W, H, theme)) return;
