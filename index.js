@@ -1,5 +1,5 @@
+import { drawStorybookDecoration } from './storybook-themes.mjs';
 import { cardHeaders, equalStoredValue, lazyCardImages } from './gallery-storage.mjs';
-import { drawAdditionalDecoration } from './theme-decorations.mjs';
 /**
  * 📜 Narrative Card - SillyTavern Extension
  * 사용자가 직접 드래그한 텍스트를 발췌해 카드 이미지로 만듭니다.
@@ -58,9 +58,9 @@ const CARD_FONTS = [
     { value: 'yesgothic', category: 'gothic',  label: '📗 예스고딕', family: '"YesGothic"',
       inlineCss: `@font-face { font-family: 'YesGothic'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_13@1.0/YESGothic-Regular.woff') format('woff'); font-weight: normal; font-display: swap; } @font-face { font-family: 'YesGothic'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_13@1.0/YESGothic-Bold.woff') format('woff'); font-weight: 700; font-display: swap; }` },
     // 새 글꼴은 항상 이 목록의 맨 마지막에 추가
-    { value: 'cafe24_gounbam', category: 'myeongjo', label: '🌙 카페24 고운밤', family: '"Cafe24Oneprettynight"',
+    { value: 'cafe24_gounbam', category: 'myeongjo', label: '🌌 카페24 고운밤', family: '"Cafe24Oneprettynight"',
       inlineCss: `@font-face { font-family: 'Cafe24Oneprettynight'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.1/Cafe24Oneprettynight.woff') format('woff'); font-weight: normal; font-display: swap; }` },
-    { value: 'kcc_eunyeong', category: 'other', label: '🖋️ KCC 은영체', family: '"KccEunyeong"',
+    { value: 'kcc_eunyeong', category: 'other', label: '✒️ KCC 은영체', family: '"KccEunyeong"',
       inlineCss: `@font-face { font-family: 'KccEunyeong'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/KCC-eunyoung-Regular.woff') format('woff'); font-weight: normal; font-display: swap; }` },
     { value: 'binggrae_melona', category: 'other', label: '🍈 빙그레 메로나체', family: '"BinggraeMelona"',
       inlineCss: `@font-face { font-family: 'BinggraeMelona'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/BinggraeMelona.woff') format('woff'); font-weight: normal; font-display: swap; }` },
@@ -76,23 +76,23 @@ const CARD_FONTS = [
       inlineCss: `@font-face { font-family: 'KOMACON'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_seven@1.2/KOMACON.woff') format('woff'); font-weight: normal; font-display: swap; }` },
 
     // 1.1.13: 기존 저장값과 목록 순서를 유지하고 새 글꼴은 끝에 추가합니다.
-    { value: 'busan_dandi_myeongjo', category: 'myeongjo', label: '부산단디명조', family: '"BusanDandiMyeongjo"',
+    { value: 'busan_dandi_myeongjo', category: 'myeongjo', label: '🌉 부산단디명조', family: '"BusanDandiMyeongjo"',
       inlineCss: `@font-face { font-family: 'BusanDandiMyeongjo'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2610132210@l-2/l/부산단디명조L.woff2') format('woff2'); font-weight: 300; font-display: swap; } @font-face { font-family: 'BusanDandiMyeongjo'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2610132210@l-2/l/부산단디명조M.woff2') format('woff2'); font-weight: 500; font-display: swap; } @font-face { font-family: 'BusanDandiMyeongjo'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2610132210@l-2/l/부산단디명조B.woff2') format('woff2'); font-weight: 700; font-display: swap; }` },
-    { value: 'busan_dandi_gothic', category: 'gothic', label: '부산단디고딕', family: '"BusanDandiGothic"',
+    { value: 'busan_dandi_gothic', category: 'gothic', label: '🌊 부산단디고딕', family: '"BusanDandiGothic"',
       inlineCss: `@font-face { font-family: 'BusanDandiGothic'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2610132210@l/l/부산단디고딕L.woff2') format('woff2'); font-weight: 300; font-display: swap; } @font-face { font-family: 'BusanDandiGothic'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2610132210@l/l/부산단디고딕M.woff2') format('woff2'); font-weight: 500; font-display: swap; } @font-face { font-family: 'BusanDandiGothic'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2610132210@l/l/부산단디고딕B.woff2') format('woff2'); font-weight: 700; font-display: swap; }` },
-    { value: 'omyu_pretty', category: 'other', label: '오뮤 다예쁨체', family: '"OmuDaye"',
+    { value: 'omyu_pretty', category: 'other', label: '🎀 오뮤 다예쁨체', family: '"OmuDaye"',
       inlineCss: `@font-face { font-family: 'OmuDaye'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2304-01@1.0/omyu_pretty.woff2') format('woff2'); font-weight: 400; font-display: swap; }` },
-    { value: 'ownglyph_uiyeun', category: 'other', label: '온글잎 의연체', family: '"OngleipEoyeonce"',
+    { value: 'ownglyph_uiyeun', category: 'other', label: '🍃 온글잎 의연체', family: '"OngleipEoyeonce"',
       inlineCss: `@font-face { font-family: 'OngleipEoyeonce'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105@1.1/Uiyeun.woff') format('woff'); font-weight: 400; font-display: swap; }` },
-    { value: 'hakgyo_wooju', category: 'other', label: '학교안심 우주', family: '"SchoolSafeUniverse"',
+    { value: 'hakgyo_wooju', category: 'other', label: '🪐 학교안심 우주', family: '"SchoolSafeUniverse"',
       inlineCss: `@font-face { font-family: 'SchoolSafeUniverse'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2307-2@1.0/HakgyoansimWoojuR.woff2') format('woff2'); font-weight: 400; font-display: swap; }` },
-    { value: 'freesentation', category: 'gothic', label: '프리젠테이션', family: '"Presentation"',
+    { value: 'freesentation', category: 'gothic', label: '📊 프리젠테이션', family: '"Presentation"',
       inlineCss: `@font-face { font-family: 'Presentation'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-4Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; } @font-face { font-family: 'Presentation'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-7Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }` },
-    { value: 'wanted_sans', category: 'gothic', label: '원티드 산스', family: '"Wanted Sans Variable"',
+    { value: 'wanted_sans', category: 'gothic', label: '🔷 원티드 산스', family: '"Wanted Sans Variable"',
       inlineCss: `@font-face { font-family: 'Wanted Sans Variable'; src: url('https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/complete/woff2/WantedSansVariable.woff2') format('woff2'); font-weight: 400 1000; font-display: swap; }` },
-    { value: 'kimjungchul_myeongjo', category: 'myeongjo', label: '김정철명조', family: '"KimJeongcheolMyoungjo"',
+    { value: 'kimjungchul_myeongjo', category: 'myeongjo', label: '🪶 김정철명조', family: '"KimJeongcheolMyoungjo"',
       inlineCss: `@font-face { font-family: 'KimJeongcheolMyoungjo'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302_01@1.0/KimjungchulMyungjo-Light.woff2') format('woff2'); font-weight: 300; font-display: swap; } @font-face { font-family: 'KimJeongcheolMyoungjo'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302_01@1.0/KimjungchulMyungjo-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; } @font-face { font-family: 'KimJeongcheolMyoungjo'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302_01@1.0/KimjungchulMyungjo-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }` },
-    { value: 'mapo_flower', category: 'myeongjo', label: '마포꽃섬', family: '"MapoFlowerIsland"',
+    { value: 'mapo_flower', category: 'myeongjo', label: '🌸 마포꽃섬', family: '"MapoFlowerIsland"',
       inlineCss: `@font-face { font-family: 'MapoFlowerIsland'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/MapoFlowerIslandA.woff') format('woff'); font-weight: 400; font-display: swap; }` },
 ];
 const FONT_CATEGORIES = [
@@ -674,9 +674,8 @@ const THEMES = [
     { value: 'classic_literature', label: '📚 고전 문학',     bg: '#f5f0e7', text: '#302b25', sub: 'rgba(48,43,37,0.56)',  line: 'rgba(117,101,82,0.28)', meta: 'rgba(48,43,37,0.46)', accent: '#9a8873', deco: 'classic_literature' },
     { value: 'youth_diary',       label: '📘 청춘 다이어리', bg: '#f3f8fb', text: '#31546e', sub: 'rgba(49,84,110,0.56)', line: 'rgba(116,164,199,0.23)', meta: 'rgba(49,84,110,0.46)', accent: '#8fb1ca', deco: 'youth_diary' },
     { value: 'kitsch_romance',    label: '💗 키치 로맨스',   bg: '#fae8ee', text: '#8e4b62', sub: 'rgba(142,75,98,0.56)', line: 'rgba(142,75,98,0.20)',  meta: 'rgba(142,75,98,0.46)', accent: '#a9cbbf', accent2: '#d999ad', deco: 'kitsch_romance' },
-    { value: 'cinema_ticket', label: '🎟️ 시네마 티켓', bg: '#fff1dc', text: '#3d2923', sub: '#8b6554', line: '#b05b44', meta: '#805343', accent: '#a34230', deco: 'cinema_ticket' },
-    { value: 'velvet_curtain', label: '🎭 벨벳 커튼', bg: '#291923', text: '#f6e7d9', sub: '#c8a7a3', line: '#97704e', meta: '#c8a7a3', accent: '#c8a16b', accent2: '#74354e', deco: 'velvet_curtain' },
-    { value: 'blue_tile', label: '🧿 블루 타일', bg: '#f7f5ee', text: '#243d64', sub: '#637a97', line: '#b7c9d5', meta: '#637a97', accent: '#315e97', accent2: '#93bac7', deco: 'blue_tile' },
+    { value: 'starry_night', label: '✨ 별이 있는 밤', bg: '#09182b', text: '#f3f0e7', meta: '#bacbd4', deco: 'starry_night', cornerRadius: 32, readingMargins: { top: 125, bottom: 95, x: 0.11 } },
+    { value: 'cozy_doodle', label: '🐰 포근한 낙서', bg: '#fff5e4', text: '#62412e', meta: '#97775c', deco: 'cozy_doodle', cornerRadius: 32, readingMargins: { top: 155, bottom: 150, x: 0.11 } },
 ];
 
 
@@ -769,7 +768,9 @@ function getExtSettings() {
 function cfg() {
     const s = getExtSettings();
     if (!s) return { ...DEFAULTS };
-    return Object.assign({}, DEFAULTS, s);
+    const result = Object.assign({}, DEFAULTS, s);
+    if (!THEMES.some(t => t.value === result.theme)) result.theme = DEFAULTS.theme;
+    return result;
 }
 
 // ── 드래그 선택 → + 버튼 ─────────────────────────────────
@@ -1368,6 +1369,7 @@ function openPreviewPopup(mesEl) {
         });
         _pendingEditMeta = null;
     }
+    if (!THEMES.some(t => t.value === _previewState.theme)) _previewState.theme = DEFAULTS.theme;
     _previewState.fontFamily = getFontDef(_previewState.fontFamily).value;
 
     const overlay = document.createElement('div');
@@ -2208,7 +2210,7 @@ function seededRandom(seed) {
 
 function drawDecoration(ctx, W, H, theme) {
     if (!theme.deco || theme.deco === 'none') return;
-    if (drawAdditionalDecoration(ctx, W, H, theme)) return;
+    if (drawStorybookDecoration(ctx, W, H, theme)) return;
     const rand = seededRandom(42);
     ctx.save();
 
@@ -3298,15 +3300,16 @@ function renderCard(cardData, themeKey, charName, mesId, fontSizePct = 100, rati
     const ratioConf = RATIOS.find(r => r.value === ratioKey) || RATIOS[0];
     const W = ratioConf.w;
     const _baseH = ratioConf.h;
-    const PAD_X = Math.round(W * 0.085);
-    const PAD_TOP = 60;
+    const marginScale = Math.min(W, _baseH) / 570;
+    const PAD_X = Math.round(W * (theme.readingMargins?.x || 0.085));
+    const PAD_TOP = theme.readingMargins ? Math.round(theme.readingMargins.top * marginScale) : 60;
     const metaLeft = [charName, cardData.location]
         .map(value => String(value ?? '').trim())
         .filter(Boolean)
         .join(' · ');
     const hasMeta = metaLeft.length > 0;
     // 이름/위치가 비어 있으면 하단 메타 영역 자체를 없애 본문이 카드 정중앙에 오게 한다.
-    const PAD_BOTTOM = hasMeta ? 70 : PAD_TOP;
+    const PAD_BOTTOM = theme.readingMargins ? Math.round(theme.readingMargins.bottom * marginScale) : (hasMeta ? 70 : PAD_TOP);
 
     const measureCanvas = document.createElement('canvas');
     const mctx = measureCanvas.getContext('2d');
@@ -3358,6 +3361,14 @@ function renderCard(cardData, themeKey, charName, mesId, fontSizePct = 100, rati
     canvas.height = H * 2;
     const ctx = canvas.getContext('2d');
     ctx.scale(2, 2);
+    if (theme.cornerRadius) {
+        const r = theme.cornerRadius * marginScale;
+        ctx.beginPath(); ctx.moveTo(r, 0); ctx.lineTo(W - r, 0);
+        ctx.quadraticCurveTo(W, 0, W, r); ctx.lineTo(W, H - r);
+        ctx.quadraticCurveTo(W, H, W - r, H); ctx.lineTo(r, H);
+        ctx.quadraticCurveTo(0, H, 0, H - r); ctx.lineTo(0, r);
+        ctx.quadraticCurveTo(0, 0, r, 0); ctx.closePath(); ctx.clip();
+    }
 
     if (bgImage) {
         // 사진을 카드 비율에 맞춰 꽉 채우기(cover) + 그 위에 톤 오버레이를 깔아 글씨 가독성 확보
@@ -3370,10 +3381,12 @@ function renderCard(cardData, themeKey, charName, mesId, fontSizePct = 100, rati
     } else {
         ctx.fillStyle = bgColorOverride || theme.bg;
         ctx.fillRect(0, 0, W, H);
-        drawDecoration(ctx, W, H, theme);
+        drawDecoration(ctx, W, H, bgColorOverride && theme.readingMargins ? { ...theme, backgroundOverride: bgColorOverride } : theme);
     }
 
-    let y = (H - contentHeight) / 2 - (hasMeta ? 20 : 0);
+    let y = theme.readingMargins
+        ? PAD_TOP + (H - PAD_TOP - PAD_BOTTOM - contentHeight) / 2
+        : (H - contentHeight) / 2 - (hasMeta ? 20 : 0);
     ctx.textBaseline = 'alphabetic';
 
     blocks.forEach((b, i) => {
