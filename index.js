@@ -12,67 +12,67 @@ import { saveSettingsDebounced } from '../../../../script.js';
 // 각 항목의 family는 실제 CSS/canvas font-family 값,
 // google은 Google Fonts CSS2 API에 넘길 family 파라미터(공백 → +).
 const CARD_FONTS = [
-    { value: 'noto_serif', category: 'myeongjo', label: '📜 명조 (기본)', family: '"Noto Serif KR"', google: 'Noto+Serif+KR:wght@400;700' },
-    { value: 'noto_sans', category: 'gothic',  label: '🅰️ 고딕 (깔끔)', family: '"Noto Sans KR"',  google: 'Noto+Sans+KR:wght@400;700' },
-    { value: 'gowun', category: 'gothic',      label: '🖋️ 고운돋움 (부드러운 고딕)', family: '"Gowun Dodum"', google: 'Gowun+Dodum' },
-    { value: 'myeongjo', category: 'myeongjo',   label: '🏛️ 나눔명조 (클래식)', family: '"Nanum Myeongjo"', google: 'Nanum+Myeongjo:wght@400;700' },
-    { value: 'gaegu', category: 'handwriting',      label: '✏️ 개구체 (손글씨)', family: '"Gaegu"', google: 'Gaegu:wght@400;700' },
-    { value: 'gamja', category: 'handwriting',      label: '🥔 감자꽃 (손글씨 굵게)', family: '"Gamja Flower"', google: 'Gamja+Flower' },
-    { value: 'hakgyo', category: 'gothic',     label: '🎒 학교안심 (동글동글)', family: '"Hakgyoansim Dunggeunmiso TTF"', google: 'Hakgyoansim+Dunggeunmiso+TTF' },
-    { value: 'songmyung', category: 'myeongjo',  label: '🏺 송명체 (고전 세리프)', family: '"Song Myung"', google: 'Song+Myung' },
-    { value: 'blackhan', category: 'gothic',   label: '💥 블랙한산스 (임팩트 굵은고딕)', family: '"Black Han Sans"', google: 'Black+Han+Sans' },
-    { value: 'jua', category: 'gothic',        label: '🐥 주아체 (동글귀염)', family: '"Jua"', google: 'Jua' },
-    { value: 'dohyeon', category: 'gothic',    label: '📢 도현체 (포스터 볼드)', family: '"Do Hyeon"', google: 'Do+Hyeon' },
-    { value: 'poorstory', category: 'handwriting',  label: '💌 푸어스토리 (감성 손글씨)', family: '"Poor Story"', google: 'Poor+Story' },
-    { value: 'stylish', category: 'gothic',    label: '🧊 스타일리쉬 (모던 고딕)', family: '"Stylish"', google: 'Stylish' },
-    { value: 'dokdo', category: 'handwriting',      label: '🖌️ 동해독도체 (개성있는 손글씨)', family: '"East Sea Dokdo"', google: 'East+Sea+Dokdo' },
+    { value: 'noto_serif', category: 'myeongjo', label: '📜 명조', family: '"Noto Serif KR"', google: 'Noto+Serif+KR:wght@400;700' },
+    { value: 'noto_sans', category: 'gothic',  label: '🅰️ 고딕', family: '"Noto Sans KR"',  google: 'Noto+Sans+KR:wght@400;700' },
+    { value: 'gowun', category: 'other',      label: '🖋️ 고운돋움', family: '"Gowun Dodum"', google: 'Gowun+Dodum' },
+    { value: 'myeongjo', category: 'myeongjo',   label: '🏛️ 나눔명조', family: '"Nanum Myeongjo"', google: 'Nanum+Myeongjo:wght@400;700' },
+    { value: 'gaegu', category: 'other',      label: '✏️ 개구체', family: '"Gaegu"', google: 'Gaegu:wght@400;700' },
+    { value: 'gamja', category: 'other',      label: '🥔 감자꽃', family: '"Gamja Flower"', google: 'Gamja+Flower' },
+    { value: 'hakgyo', category: 'other',     label: '🎒 학교안심 둥근미소', family: '"Hakgyoansim Dunggeunmiso TTF"', google: 'Hakgyoansim+Dunggeunmiso+TTF' },
+    { value: 'songmyung', category: 'myeongjo',  label: '🏺 송명체', family: '"Song Myung"', google: 'Song+Myung' },
+    { value: 'blackhan', category: 'gothic',   label: '💥 블랙한산스', family: '"Black Han Sans"', google: 'Black+Han+Sans' },
+    { value: 'jua', category: 'other',        label: '🐥 주아체', family: '"Jua"', google: 'Jua' },
+    { value: 'dohyeon', category: 'gothic',    label: '📢 도현체', family: '"Do Hyeon"', google: 'Do+Hyeon' },
+    { value: 'poorstory', category: 'other',  label: '💌 푸어스토리', family: '"Poor Story"', google: 'Poor+Story' },
+    { value: 'stylish', category: 'other',    label: '🧊 스타일리쉬', family: '"Stylish"', google: 'Stylish' },
+    { value: 'dokdo', category: 'other',      label: '🖌️ 동해독도체', family: '"East Sea Dokdo"', google: 'East+Sea+Dokdo' },
     // 구글폰트가 아닌 별도 CDN 폰트
-    { value: 'pretendard', category: 'gothic', label: '💠 프리텐다드 (모던 산세리프)', family: '"Pretendard"',
+    { value: 'pretendard', category: 'gothic', label: '💠 프리텐다드', family: '"Pretendard"',
       cssUrl: 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css' },
-    { value: 'ridibatang', category: 'myeongjo', label: '📖 리디바탕 (전자책 가독성)', family: '"Ridibatang"',
+    { value: 'ridibatang', category: 'myeongjo', label: '📖 리디바탕', family: '"Ridibatang"',
       inlineCss: `@font-face { font-family: 'Ridibatang'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/RIDIBatang.woff') format('woff'); font-weight: normal; font-display: swap; }` },
     // 눈누 폰트 추가분
-    { value: 'paperlogy', category: 'gothic', label: '📄 페이퍼로지 (모던 고딕)', family: '"Paperlogy"',
+    { value: 'paperlogy', category: 'gothic', label: '📄 페이퍼로지', family: '"Paperlogy"',
       inlineCss: `@font-face { font-family: 'Paperlogy'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }` },
-    { value: 'gmarketsans', category: 'gothic', label: '🛒 G마켓 산스 (둥근 굵은고딕)', family: '"GMarketSans"',
+    { value: 'gmarketsans', category: 'gothic', label: '🛒 G마켓 산스', family: '"GMarketSans"',
       inlineCss: `@font-face { font-family: 'GMarketSans'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff'); font-weight: 500; font-display: swap; }` },
-    { value: 'escoredream', category: 'gothic', label: '🌙 에스코어드림 (부드러운 고딕)', family: '"Escoredream"',
+    { value: 'escoredream', category: 'gothic', label: '🌙 에스코어드림', family: '"Escoredream"',
       inlineCss: `@font-face { font-family: 'Escoredream'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-4Regular.woff') format('woff'); font-weight: normal; font-display: swap; }` },
-    { value: 'suit', category: 'gothic',       label: '🧥 수트 (심플 UI 고딕)', family: '"Suit"',
+    { value: 'suit', category: 'gothic',       label: '🧥 수트', family: '"Suit"',
       inlineCss: `@font-face { font-family: 'Suit'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_suit@1.0/SUIT-Regular.woff2') format('woff2'); font-weight: normal; font-display: swap; }` },
-    { value: 'sweet', category: 'gothic',      label: '🍬 스위트 (헤드라인 고딕)', family: '"Sweet"',
+    { value: 'sweet', category: 'gothic',      label: '🍬 스위트', family: '"Sweet"',
       inlineCss: `@font-face { font-family: 'Sweet'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2304-2@1.0/SUITE-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }` },
-    { value: 'bookk', category: 'myeongjo',      label: '📚 부크크명조 (전자책 명조)', family: '"BookkMyungjo"',
+    { value: 'bookk', category: 'myeongjo',      label: '📚 부크크명조', family: '"BookkMyungjo"',
       inlineCss: `@font-face { font-family: 'BookkMyungjo'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/BookkMyungjo-Lt.woff2') format('woff2'); font-weight: 400; font-display: swap; }` },
-    { value: 'maruburi', category: 'myeongjo',   label: '🌳 마루부리 (네이버 명조)', family: '"Maru Buri"',
+    { value: 'maruburi', category: 'myeongjo',   label: '🌳 마루부리', family: '"Maru Buri"',
       cssUrl: 'https://cdn.jsdelivr.net/gh/fonts-archive/MaruBuri/MaruBuri.css' },
-    { value: 'dangam', category: 'gothic',     label: '🍊 창원단감둥근체 (귀여운 둥근고딕)', family: '"ChangwonDangamRounded"',
+    { value: 'dangam', category: 'other',     label: '🍊 창원단감둥근체', family: '"ChangwonDangamRounded"',
       inlineCss: `@font-face { font-family: 'ChangwonDangamRounded'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2511-1@1.0/ChangwonDangamRound-Regular.woff2') format('woff2'); font-weight: normal; font-display: swap; }` },
-    { value: 'mona12', category: 'other',     label: '👾 Mona12 (레트로 픽셀)', family: '"Mona12"',
+    { value: 'mona12', category: 'other',     label: '👾 Mona12', family: '"Mona12"',
       cssUrl: 'https://cdn.jsdelivr.net/gh/MonadABXY/mona-font/web/mona.css' },
-    { value: 'jalharu', category: 'handwriting',    label: '🍀 잘풀리는하루체 (친근한 손글씨)', family: '"JalpulrineunHaruche"',
+    { value: 'jalharu', category: 'other',    label: '🍀 잘풀리는하루체', family: '"JalpulrineunHaruche"',
       inlineCss: `@font-face { font-family: 'JalpulrineunHaruche'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-10-21@1.0/Jal_Haru.woff') format('woff'); font-weight: normal; font-display: swap; }` },
-    { value: 'gothica1', category: 'gothic',   label: '🅶 고딕 A1 (다국어 고딕)', family: '"Gothic A1"', google: 'Gothic+A1:wght@400;700' },
-    { value: 'gowunbatang', category: 'myeongjo', label: '🍂 고운바탕 (부드러운 명조)', family: '"Gowun Batang"', google: 'Gowun+Batang:wght@400;700' },
-    { value: 'montserrat', category: 'other', label: '🔠 몬세라트 (영문 지오메트릭)', family: '"Montserrat"', google: 'Montserrat:wght@400;700' },
-    { value: 'yesgothic', category: 'gothic',  label: '📗 예스고딕 (단정한 고딕)', family: '"YesGothic"',
+    { value: 'gothica1', category: 'gothic',   label: '🅶 고딕 A1', family: '"Gothic A1"', google: 'Gothic+A1:wght@400;700' },
+    { value: 'gowunbatang', category: 'myeongjo', label: '🍂 고운바탕', family: '"Gowun Batang"', google: 'Gowun+Batang:wght@400;700' },
+    { value: 'montserrat', category: 'other', label: '🔠 몬세라트', family: '"Montserrat"', google: 'Montserrat:wght@400;700' },
+    { value: 'yesgothic', category: 'gothic',  label: '📗 예스고딕', family: '"YesGothic"',
       inlineCss: `@font-face { font-family: 'YesGothic'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_13@1.0/YESGothic-Regular.woff') format('woff'); font-weight: normal; font-display: swap; } @font-face { font-family: 'YesGothic'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_13@1.0/YESGothic-Bold.woff') format('woff'); font-weight: 700; font-display: swap; }` },
     // 새 글꼴은 항상 이 목록의 맨 마지막에 추가
     { value: 'cafe24_gounbam', category: 'myeongjo', label: '🌙 카페24 고운밤', family: '"Cafe24Oneprettynight"',
       inlineCss: `@font-face { font-family: 'Cafe24Oneprettynight'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.1/Cafe24Oneprettynight.woff') format('woff'); font-weight: normal; font-display: swap; }` },
-    { value: 'kcc_eunyeong', category: 'handwriting', label: '🖋️ KCC 은영체', family: '"KccEunyeong"',
+    { value: 'kcc_eunyeong', category: 'other', label: '🖋️ KCC 은영체', family: '"KccEunyeong"',
       inlineCss: `@font-face { font-family: 'KccEunyeong'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/KCC-eunyoung-Regular.woff') format('woff'); font-weight: normal; font-display: swap; }` },
-    { value: 'binggrae_melona', category: 'gothic', label: '🍈 빙그레 메로나체', family: '"BinggraeMelona"',
+    { value: 'binggrae_melona', category: 'other', label: '🍈 빙그레 메로나체', family: '"BinggraeMelona"',
       inlineCss: `@font-face { font-family: 'BinggraeMelona'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/BinggraeMelona.woff') format('woff'); font-weight: normal; font-display: swap; }` },
     { value: 'one_mobile', category: 'gothic', label: '📱 원스토어 모바일고딕', family: '"OneMobile"',
       inlineCss: `@font-face { font-family: 'OneMobile'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/ONE-Mobile-Regular.woff') format('woff'); font-weight: normal; font-display: swap; }` },
     { value: 'cafe24_ssukssuk', category: 'other', label: '🌱 카페24 쑥쑥', family: '"Cafe24Ssukssuk"',
       inlineCss: `@font-face { font-family: 'Cafe24Ssukssuk'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.1/Cafe24Ssukssuk.woff') format('woff'); font-weight: normal; font-display: swap; }` },
-    { value: 'cafe24_shiningstar', category: 'handwriting', label: '✨ 카페24 빛나는별', family: '"Cafe24Shiningstar"',
+    { value: 'cafe24_shiningstar', category: 'other', label: '✨ 카페24 빛나는별', family: '"Cafe24Shiningstar"',
       inlineCss: `@font-face { font-family: 'Cafe24Shiningstar'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.1/Cafe24Shiningstar.woff') format('woff'); font-weight: normal; font-display: swap; }` },
-    { value: 'sd_misaeng', category: 'handwriting', label: '📝 미생체', family: '"SDMiSaeng"',
+    { value: 'sd_misaeng', category: 'other', label: '📝 미생체', family: '"SDMiSaeng"',
       inlineCss: `@font-face { font-family: 'SDMiSaeng'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_two@1.0/SDMiSaeng.woff') format('woff'); font-weight: normal; font-display: swap; }` },
-    { value: 'komacon', category: 'handwriting', label: '💬 만화진흥원체', family: '"KOMACON"',
+    { value: 'komacon', category: 'other', label: '💬 만화진흥원체', family: '"KOMACON"',
       inlineCss: `@font-face { font-family: 'KOMACON'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_seven@1.2/KOMACON.woff') format('woff'); font-weight: normal; font-display: swap; }` },
 
     // 1.1.13: 기존 저장값과 목록 순서를 유지하고 새 글꼴은 끝에 추가합니다.
@@ -80,11 +80,11 @@ const CARD_FONTS = [
       inlineCss: `@font-face { font-family: 'BusanDandiMyeongjo'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2610132210@l-2/l/부산단디명조L.woff2') format('woff2'); font-weight: 300; font-display: swap; } @font-face { font-family: 'BusanDandiMyeongjo'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2610132210@l-2/l/부산단디명조M.woff2') format('woff2'); font-weight: 500; font-display: swap; } @font-face { font-family: 'BusanDandiMyeongjo'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2610132210@l-2/l/부산단디명조B.woff2') format('woff2'); font-weight: 700; font-display: swap; }` },
     { value: 'busan_dandi_gothic', category: 'gothic', label: '부산단디고딕', family: '"BusanDandiGothic"',
       inlineCss: `@font-face { font-family: 'BusanDandiGothic'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2610132210@l/l/부산단디고딕L.woff2') format('woff2'); font-weight: 300; font-display: swap; } @font-face { font-family: 'BusanDandiGothic'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2610132210@l/l/부산단디고딕M.woff2') format('woff2'); font-weight: 500; font-display: swap; } @font-face { font-family: 'BusanDandiGothic'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2610132210@l/l/부산단디고딕B.woff2') format('woff2'); font-weight: 700; font-display: swap; }` },
-    { value: 'omyu_pretty', category: 'handwriting', label: '오뮤 다예쁨체', family: '"OmuDaye"',
+    { value: 'omyu_pretty', category: 'other', label: '오뮤 다예쁨체', family: '"OmuDaye"',
       inlineCss: `@font-face { font-family: 'OmuDaye'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2304-01@1.0/omyu_pretty.woff2') format('woff2'); font-weight: 400; font-display: swap; }` },
-    { value: 'ownglyph_uiyeun', category: 'handwriting', label: '온글잎 의연체', family: '"OngleipEoyeonce"',
+    { value: 'ownglyph_uiyeun', category: 'other', label: '온글잎 의연체', family: '"OngleipEoyeonce"',
       inlineCss: `@font-face { font-family: 'OngleipEoyeonce'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105@1.1/Uiyeun.woff') format('woff'); font-weight: 400; font-display: swap; }` },
-    { value: 'hakgyo_wooju', category: 'gothic', label: '학교안심 우주', family: '"SchoolSafeUniverse"',
+    { value: 'hakgyo_wooju', category: 'other', label: '학교안심 우주', family: '"SchoolSafeUniverse"',
       inlineCss: `@font-face { font-family: 'SchoolSafeUniverse'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2307-2@1.0/HakgyoansimWoojuR.woff2') format('woff2'); font-weight: 400; font-display: swap; }` },
     { value: 'freesentation', category: 'gothic', label: '프리젠테이션', family: '"Presentation"',
       inlineCss: `@font-face { font-family: 'Presentation'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-4Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; } @font-face { font-family: 'Presentation'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-7Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }` },
@@ -98,53 +98,11 @@ const CARD_FONTS = [
 const FONT_CATEGORIES = [
     { value: 'gothic', label: '고딕' },
     { value: 'myeongjo', label: '명조' },
-    { value: 'handwriting', label: '손글씨' },
-    { value: 'other', label: '기타' },
+    { value: 'other', label: '손글씨·기타' },
 ];
 function getFontDef(value) {
-    // ST 안에 이미 등록돼 있는(다른 폰트 확장 등이 @font-face로 넣어둔) 폰트는
-    // 'custom:실제폰트이름' 형태로 저장 — 구글폰트 로딩 없이 그대로 씀
-    if (value && value.startsWith('custom:')) {
-        const family = value.slice('custom:'.length);
-        return { value, category: 'other', label: family, family: `"${family}"`, google: null, isCustom: true };
-    }
+    // 확장에 등록한 글꼴만 사용합니다. 과거 외부 폰트 설정은 기본 명조로 표시합니다.
     return CARD_FONTS.find(f => f.value === value) || CARD_FONTS[0];
-}
-
-// document.fonts(브라우저에 이미 로드/등록된 폰트 목록)를 스캔해서
-// 다른 확장이 넣어둔 커스텀 폰트 패밀리 이름들을 찾아냄.
-// 시스템 기본/일반 제네릭 폰트는 목록에서 제외.
-function detectInstalledFonts() {
-    const skip = new Set([
-        'sans-serif', 'serif', 'monospace', 'cursive', 'fantasy', 'system-ui',
-        'Arial', 'Helvetica', 'Times New Roman', 'Times', 'Courier New', 'Courier',
-        'Georgia', 'Verdana', 'Tahoma', 'Segoe UI', 'Roboto', '-apple-system',
-        'Noto Serif KR', 'Noto Sans KR', 'Gowun Dodum', 'Nanum Myeongjo', 'Gaegu',
-        'Gamja Flower', 'Hakgyoansim Dunggeunmiso TTF', 'Song Myung', 'Black Han Sans',
-        'Jua', 'Do Hyeon', 'Poor Story', 'Stylish', 'East Sea Dokdo',
-        'Pretendard', 'Ridibatang', 'Paperlogy', 'GMarketSans', 'Escoredream', 'Suit',
-        'Sweet', 'BookkMyungjo', 'Maru Buri', 'ChangwonDangamRounded', 'Mona12',
-        'JalpulrineunHaruche', 'Gothic A1', 'Gowun Batang', 'Montserrat', 'YesGothic',
-        'Cafe24Oneprettynight', 'KccEunyeong', 'BinggraeMelona', 'OneMobile',
-        'Cafe24Ssukssuk', 'Cafe24Shiningstar', 'SDMiSaeng', 'KOMACON',
-        'FontAwesome', 'Font Awesome 5 Free', 'Font Awesome 6 Free', 'Font Awesome 6 Pro',
-    ]);
-    // 새 기본 폰트도 커스텀 목록에 중복 노출하지 않습니다.
-    CARD_FONTS.forEach(f => skip.add(f.family.replace(/^['"]|['"]$/g, '')));
-    const found = new Set();
-    try {
-        if (document.fonts && document.fonts.forEach) {
-            document.fonts.forEach(f => {
-                const name = (f.family || '').replace(/^["']|["']$/g, '').trim();
-                if (name && !skip.has(name) && !name.toLowerCase().includes('font awesome')) {
-                    found.add(name);
-                }
-            });
-        }
-    } catch (e) {
-        console.warn('[NarrativeCard] 커스텀 폰트 감지 실패:', e);
-    }
-    return Array.from(found);
 }
 
 // ── 웹폰트 강제 로드 (기기별 시스템 폰트 차이 방지) ─────────
@@ -169,8 +127,7 @@ function ensureFontReady(fontValue = 'noto_serif', sampleText = '') {
     const linkCacheKey = 'link::' + fontValue;
     _fontLoadPromises[cacheKey] = (async () => {
         try {
-            // 커스텀(ST에 이미 등록된) 폰트는 별도로 불러올 필요 없음 — 이미 로드돼 있음
-            if (!def.isCustom && !_fontLoadPromises[linkCacheKey]) {
+            if (!_fontLoadPromises[linkCacheKey]) {
                 _fontLoadPromises[linkCacheKey] = true;
                 const linkId = 'ncard-webfont-link-' + fontValue;
                 if (!document.getElementById(linkId)) {
@@ -1411,6 +1368,7 @@ function openPreviewPopup(mesEl) {
         });
         _pendingEditMeta = null;
     }
+    _previewState.fontFamily = getFontDef(_previewState.fontFamily).value;
 
     const overlay = document.createElement('div');
     overlay.className = 'ncard-popup-overlay';
@@ -1633,7 +1591,7 @@ function openPreviewPopup(mesEl) {
     const fontCategoryBar = document.createElement('div');
     fontCategoryBar.setAttribute('role', 'group');
     fontCategoryBar.setAttribute('aria-label', '폰트 분류');
-    fontCategoryBar.style.cssText = 'display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:6px;background:#f7f4ec;border-bottom:1px solid rgba(0,0,0,0.08);';
+    fontCategoryBar.style.cssText = 'display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:6px;background:#f7f4ec;border-bottom:1px solid rgba(0,0,0,0.08);';
     const fontList = document.createElement('div');
     fontList.style.cssText = 'max-height:230px;overflow-y:auto;overscroll-behavior:contain;';
     fontDropdown.append(fontCategoryBar, fontList);
@@ -1647,7 +1605,7 @@ function openPreviewPopup(mesEl) {
         fontObserver?.disconnect();
     }
 
-    function fontOptionRow(value, label, family, isCustom) {
+    function fontOptionRow(value, label, family) {
         const row = document.createElement('button');
         row.type = 'button';
         row.dataset.fontValue = value;
@@ -1666,10 +1624,8 @@ function openPreviewPopup(mesEl) {
         labelSpan.style.setProperty('font-family', `${family}, "Noto Sans KR", sans-serif`, 'important');
         labelSpan.style.setProperty('font-weight', '400', 'important');
         // 목록에서 실제로 보이는 폰트만 불러옵니다. 숨겨진 분류는 요청하지 않습니다.
-        if (!isCustom) {
-            if (fontObserver) fontObserver.observe(row);
-            else ensureFontReady(value, label);
-        }
+        if (fontObserver) fontObserver.observe(row);
+        else ensureFontReady(value, label);
         row.addEventListener('mousedown', (e) => e.preventDefault()); // 버튼 blur로 닫히기 전에 클릭 처리
         row.addEventListener('click', () => {
             _previewState.fontFamily = value;
@@ -1702,16 +1658,8 @@ function openPreviewPopup(mesEl) {
             button.style.color = active ? '#fff' : '#1c1a17';
         });
         CARD_FONTS.filter(f => f.category === fontCategory).forEach(f => {
-            fontList.appendChild(fontOptionRow(f.value, f.label, f.family, false));
+            fontList.appendChild(fontOptionRow(f.value, f.label, f.family));
         });
-        if (fontCategory === 'other') {
-            const customFonts = new Set(detectInstalledFonts());
-            const current = getFontDef(_previewState.fontFamily);
-            if (current.isCustom) customFonts.add(current.label);
-            customFonts.forEach(family => {
-                fontList.appendChild(fontOptionRow('custom:' + family, family, JSON.stringify(family), true));
-            });
-        }
         const selected = Array.from(fontList.children).find(row => row.dataset.fontValue === _previewState.fontFamily);
         if (selected) fontList.scrollTop = selected.offsetTop - fontList.offsetTop;
     }
