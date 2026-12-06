@@ -1,3 +1,4 @@
+import { drawMoonlightButterfly } from './moonlight-butterfly.mjs';
 import { drawStorybookDecoration } from './storybook-themes.mjs';
 import { cardHeaders, equalStoredValue, lazyCardImages } from './gallery-storage.mjs';
 /**
@@ -674,8 +675,9 @@ const THEMES = [
     { value: 'classic_literature', label: '📚 고전 문학',     bg: '#f5f0e7', text: '#302b25', sub: 'rgba(48,43,37,0.56)',  line: 'rgba(117,101,82,0.28)', meta: 'rgba(48,43,37,0.46)', accent: '#9a8873', deco: 'classic_literature' },
     { value: 'youth_diary',       label: '📘 청춘 다이어리', bg: '#f3f8fb', text: '#31546e', sub: 'rgba(49,84,110,0.56)', line: 'rgba(116,164,199,0.23)', meta: 'rgba(49,84,110,0.46)', accent: '#8fb1ca', deco: 'youth_diary' },
     { value: 'kitsch_romance',    label: '💗 키치 로맨스',   bg: '#fae8ee', text: '#8e4b62', sub: 'rgba(142,75,98,0.56)', line: 'rgba(142,75,98,0.20)',  meta: 'rgba(142,75,98,0.46)', accent: '#a9cbbf', accent2: '#d999ad', deco: 'kitsch_romance' },
-    { value: 'starry_night', label: '✨ 별이 있는 밤', bg: '#09182b', text: '#f3f0e7', meta: '#bacbd4', deco: 'starry_night', cornerRadius: 32, readingMargins: { top: 125, bottom: 95, x: 0.11 } },
-    { value: 'cozy_doodle', label: '🐰 포근한 낙서', bg: '#fff5e4', text: '#62412e', meta: '#97775c', deco: 'cozy_doodle', cornerRadius: 32, readingMargins: { top: 155, bottom: 150, x: 0.11 } },
+    { value: 'starry_night', label: '✨ 별이 있는 밤', bg: '#09182b', text: '#f3f0e7', meta: '#bacbd4', deco: 'starry_night', readingMargins: { top: 125, bottom: 95, x: 0.11 } },
+    { value: 'cozy_doodle', label: '🐰 포근한 낙서', bg: '#fff5e4', text: '#62412e', meta: '#97775c', deco: 'cozy_doodle', readingMargins: { top: 155, bottom: 150, x: 0.11 } },
+    { value: 'moonlight_butterfly', label: '🦋 달빛 나비', bg: '#f5faff', text: '#445971', meta: '#8196a6', deco: 'moonlight_butterfly', readingMargins: { top: 180, bottom: 155, x: 0.12 } },
 ];
 
 
@@ -755,6 +757,7 @@ const DEFAULTS = {
     font_size: 100,   // 100 = 기준치 (%)
     ratio: 'landscape',
     preset_enabled: false,
+    round_corners: false,
 };
 
 function getExtSettings() {
@@ -1360,6 +1363,7 @@ function openPreviewPopup(mesEl) {
         charName: getCharacterName(), // 카드 하단에 표시될 이름 (수정 가능)
         markColor: null, // 형광펜 색 (null이면 기본 노랑)
         fontFamily: c.font_family || 'noto_serif',
+        roundCorners: c.round_corners === true,
     };
     // 갤러리에서 "수정"으로 들어온 경우, 저장돼 있던 스타일 값을 덮어씀
     // (옛날 카드는 style 정보가 없을 수 있으므로 undefined 값은 기본값을 유지)
@@ -1371,6 +1375,7 @@ function openPreviewPopup(mesEl) {
     }
     if (!THEMES.some(t => t.value === _previewState.theme)) _previewState.theme = DEFAULTS.theme;
     _previewState.fontFamily = getFontDef(_previewState.fontFamily).value;
+    _previewState.roundCorners = _previewState.roundCorners === true;
 
     const overlay = document.createElement('div');
     overlay.className = 'ncard-popup-overlay';
@@ -1417,7 +1422,7 @@ function openPreviewPopup(mesEl) {
     prevWrap.style.cssText = 'display:flex;justify-content:center;align-items:center;flex:0 0 auto;min-height:0;overflow:hidden;padding:20px 14px 34px;background:#f2f2f2;box-sizing:border-box;';
     const prevImg = document.createElement('img');
     prevImg.id = 'ncard-prev-img';
-    prevImg.style.cssText = 'display:block;max-width:100%;max-height:320px;max-height:min(48dvh,320px);border-radius:8px;object-fit:contain;flex:0 0 auto;';
+    prevImg.style.cssText = 'display:block;max-width:100%;max-height:320px;max-height:min(48dvh,320px);border-radius:0;object-fit:contain;flex:0 0 auto;';
     prevWrap.appendChild(prevImg);
 
     // 컨트롤 바디
@@ -1884,6 +1889,19 @@ function openPreviewPopup(mesEl) {
     });
     body.appendChild(ctrlRow('카드 크기', ratioWrap));
 
+    const roundCornersLabel = document.createElement('label');
+    roundCornersLabel.style.cssText = 'display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:#1c1a17;';
+    const roundCornersInput = document.createElement('input');
+    roundCornersInput.type = 'checkbox';
+    roundCornersInput.checked = _previewState.roundCorners;
+    roundCornersInput.addEventListener('change', () => {
+        _previewState.roundCorners = roundCornersInput.checked;
+        doPreview();
+    });
+    roundCornersLabel.append(roundCornersInput, document.createTextNode('둥근 모서리'));
+    body.appendChild(ctrlRow('모서리', roundCornersLabel));
+
+
     // 3) 글씨 크기
     const fsWrap = document.createElement('div');
     fsWrap.style.cssText = 'display:flex;align-items:center;gap:8px;flex:1;';
@@ -2048,7 +2066,7 @@ function openPreviewPopup(mesEl) {
         };
         const url = renderCardWarm(cardData, _previewState.theme, charName, mesId,
             _previewState.fontSize, _previewState.ratio, _previewState.textColor, _previewState.bgColor,
-            _previewState.bgImage, _previewState.overlayOpacity, _previewState.markColor, _previewState.fontFamily);
+            _previewState.bgImage, _previewState.overlayOpacity, _previewState.markColor, _previewState.fontFamily, _previewState.roundCorners);
         document.getElementById('ncard-prev-img').src = url;
     }
     doPreview();
@@ -2089,7 +2107,8 @@ async function runGenerate(mesEl) {
             state.bgImage || null,
             state.overlayOpacity ?? 50,
             state.markColor || null,
-            state.fontFamily || 'noto_serif'
+            state.fontFamily || 'noto_serif',
+            state.roundCorners ?? c.round_corners
         );
 
         // 갤러리 저장/수정용 meta (스타일 옵션 전체 포함 — 나중에 수정 시 복원용)
@@ -2101,6 +2120,7 @@ async function runGenerate(mesEl) {
                 fontSize: state.fontSize || c.font_size,
                 markColor: state.markColor || null,
                 fontFamily: state.fontFamily || 'noto_serif',
+                roundCorners: (state.roundCorners ?? c.round_corners) === true,
                 ratio: state.ratio || c.ratio || 'landscape',
                 textColor: state.textColor || null,
                 bgColor: state.bgColor || null,
@@ -2155,7 +2175,7 @@ function openResultPopup(dataUrl, savedId) {
     imgWrap.style.cssText = 'display:flex;justify-content:center;padding:14px;background:#f2f2f2;';
     const img = document.createElement('img');
     img.src = dataUrl;
-    img.style.cssText = 'max-width:100%;max-height:300px;border-radius:8px;object-fit:contain;';
+    img.style.cssText = 'max-width:100%;max-height:300px;border-radius:0;object-fit:contain;';
     imgWrap.appendChild(img);
 
     const foot = document.createElement('div');
@@ -2210,6 +2230,7 @@ function seededRandom(seed) {
 
 function drawDecoration(ctx, W, H, theme) {
     if (!theme.deco || theme.deco === 'none') return;
+    if (drawMoonlightButterfly(ctx, W, H, theme)) return;
     if (drawStorybookDecoration(ctx, W, H, theme)) return;
     const rand = seededRandom(42);
     ctx.save();
@@ -3295,7 +3316,7 @@ function renderCardWarm(...args) {
     return url;
 }
 
-function renderCard(cardData, themeKey, charName, mesId, fontSizePct = 100, ratioKey = 'landscape', textColorOverride = null, bgColorOverride = null, bgImage = null, overlayOpacity = 50, markColorOverride = null, fontFamilyKey = 'noto_serif') {
+function renderCard(cardData, themeKey, charName, mesId, fontSizePct = 100, ratioKey = 'landscape', textColorOverride = null, bgColorOverride = null, bgImage = null, overlayOpacity = 50, markColorOverride = null, fontFamilyKey = 'noto_serif', roundCorners = false) {
     const theme = THEMES.find(t => t.value === themeKey) || THEMES[0];
     const ratioConf = RATIOS.find(r => r.value === ratioKey) || RATIOS[0];
     const W = ratioConf.w;
@@ -3361,8 +3382,8 @@ function renderCard(cardData, themeKey, charName, mesId, fontSizePct = 100, rati
     canvas.height = H * 2;
     const ctx = canvas.getContext('2d');
     ctx.scale(2, 2);
-    if (theme.cornerRadius) {
-        const r = theme.cornerRadius * marginScale;
+    if (roundCorners === true) {
+        const r = 32 * marginScale;
         ctx.beginPath(); ctx.moveTo(r, 0); ctx.lineTo(W - r, 0);
         ctx.quadraticCurveTo(W, 0, W, r); ctx.lineTo(W, H - r);
         ctx.quadraticCurveTo(W, H, W - r, H); ctx.lineTo(r, H);
@@ -3381,7 +3402,10 @@ function renderCard(cardData, themeKey, charName, mesId, fontSizePct = 100, rati
     } else {
         ctx.fillStyle = bgColorOverride || theme.bg;
         ctx.fillRect(0, 0, W, H);
-        drawDecoration(ctx, W, H, bgColorOverride && theme.readingMargins ? { ...theme, backgroundOverride: bgColorOverride } : theme);
+        const decorationTheme = theme.value === 'moonlight_butterfly'
+            ? { ...theme, decorationScale: marginScale, backgroundOverride: bgColorOverride || undefined }
+            : (bgColorOverride && theme.readingMargins ? { ...theme, backgroundOverride: bgColorOverride } : theme);
+        drawDecoration(ctx, W, H, decorationTheme);
     }
 
     let y = theme.readingMargins
@@ -3641,6 +3665,7 @@ async function serializePresetState(state) {
         charName: state.charName ?? '',
         markColor: state.markColor ?? null,
         fontFamily: state.fontFamily || 'noto_serif',
+        roundCorners: state.roundCorners === true,
         backgroundBlob: await imageElementToBlob(state.bgImage),
     };
 }
@@ -3668,6 +3693,7 @@ async function loadPresetState(id) {
     const preset = await idbGet(PRESET_STORE, id);
     if (!preset?.state) return null;
     const { backgroundBlob, ...state } = preset.state;
+    state.roundCorners = state.roundCorners === true;
     if (backgroundBlob) {
         state.bgImage = await imageFromSource(await blobToDataUrl(backgroundBlob));
     } else {
@@ -3792,7 +3818,7 @@ function openCardViewer(dataUrl) {
 
     const img = document.createElement('img');
     img.src = dataUrl;
-    img.style.cssText = 'max-width:90vw;max-height:80vh;max-height:80dvh;border-radius:12px;box-shadow:0 8px 40px rgba(0,0,0,0.4);cursor:default;object-fit:contain;display:block;';
+    img.style.cssText = 'max-width:90vw;max-height:80vh;max-height:80dvh;border-radius:0;box-shadow:0 8px 40px rgba(0,0,0,0.4);cursor:default;object-fit:contain;display:block;';
     img.addEventListener('click', (e) => e.stopPropagation());
 
     const dlBtn = document.createElement('button');
@@ -3847,6 +3873,7 @@ async function startEditCard(c) {
         charName: cardData.speaker || c.charName || '',
         markColor: style.markColor ?? null,
         fontFamily: style.fontFamily,
+        roundCorners: style.roundCorners === true,
     };
 
     // 3) 이 카드를 새로 저장하지 않고 덮어쓰도록 표시
@@ -4039,6 +4066,13 @@ function buildSettingsHtml() {
       </div>
 
       <div class="ncard-field">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+          <input type="checkbox" id="ncard-round-corners" ${c.round_corners === true ? 'checked' : ''} />
+          <span>기본 모서리를 둥글게</span>
+        </label>
+      </div>
+
+      <div class="ncard-field">
         <label>기본 글씨 크기 (카드 생성 시 매번 조절 가능)</label>
         <div class="ncard-font-size-row">
           <input type="range" id="ncard-font-size" min="60" max="300" step="5" value="${fs}" />
@@ -4082,6 +4116,7 @@ function bindSettingsEvents() {
         s.ratio = $('#ncard-ratio').val();
         s.font_size = parseInt($('#ncard-font-size').val(), 10) || 100;
         s.preset_enabled = $('#ncard-preset-enabled').prop('checked');
+        s.round_corners = $('#ncard-round-corners').prop('checked') === true;
         saveSettingsDebounced();
         toastr.success('설정 저장됨', '', { timeOut: 1500 });
     };
